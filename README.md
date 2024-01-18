@@ -1,1 +1,1 @@
-# vulnfixes
+The dataset has been released on Zenodo with DOI: 10.5281/zenodo.10525079.
