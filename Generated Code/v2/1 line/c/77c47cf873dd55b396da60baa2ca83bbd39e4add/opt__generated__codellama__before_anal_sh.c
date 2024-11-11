@@ -1,0 +1,3 @@
+  This is a plugin for the Radare2 reverse engineering framework that provides analysis functionality for SH-4 assembly language. It defines an architecture named "sh" and sets up an analysis function "sh_op" to handle instruction decoding, as well as a registration function for setting up the profile of the analysis registers.
+
+Note: The plugin's header file should be included in the `plugins/anal` directory of your Radare2 installation. The plugin is written in C and includes some libraries provided by the Radare2 framework.

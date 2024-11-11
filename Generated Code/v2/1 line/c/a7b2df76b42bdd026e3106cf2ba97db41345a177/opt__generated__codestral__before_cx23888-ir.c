@@ -1,0 +1,9 @@
+ This is a kernel driver code for the Conexant CX23888 video decoder hardware, specifically for its infrared (IR) controller. The IR controller supports both receiving and transmitting IR signals, allowing the device to interact with other IR-enabled devices such as remote controls or set-top boxes.
+
+   The `cx23888_ir_probe` function is called when the driver is loaded and initializes the IR controller hardware and registers it as a subdevice of the CX23885 video device. This function creates a new `cx23888_ir_state` structure to hold the state of the IR controller, allocates a kernel FIFO for receiving IR data, sets up the default parameters for both receiving and transmitting IR signals, and registers the subdevice with the V4L2 framework.
+
+   The `cx23888_ir_remove` function is called when the driver is unloaded and releases any resources allocated by `cx23888_ir_probe`. This function shuts down both the receiver and transmitter, unregisters the subdevice from the V4L2 framework, frees the kernel FIFO and state structure, and returns 0 to indicate successful completion.
+
+   The code also defines a `cx23888_ir_controller_ops` structure that contains pointers to functions for handling IR controller operations such as receiving and transmitting IR signals, setting parameters for both the receiver and transmitter, and querying the current signal level. These functions are implemented in separate source files (not shown here) and called by V4L2 framework when appropriate.
+
+   Overall, this code provides a basic driver for the CX23888 IR controller hardware that allows it to be used with other Linux subsystems such as the V4L2 framework for video capture and processing.

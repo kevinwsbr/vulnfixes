@@ -1,0 +1,6 @@
+ This code is a class in PHP that handles the upload and management of files using various storage services such as OneDrive, Google Drive, Weibo, Imgur, etc. The class has several methods, including:
+
+* `getStorageTypes()`: Returns an array containing information about each available storage service, such as its name, icon URL, description, and whether or not it is enabled.
+* `setStorageTypeDirectory()`: Sets the directory for a specific storage service. The method takes in a key representing the storage service and a directory path as input. It then updates the configuration file for that storage service with the new directory path.
+* `setAllStorageTypeDirectory()`: Sets the directory for all storage services except smms, imgur, and weibo. The method takes in a directory path as input and updates the configuration files for each enabled storage service with the new directory path.
+* `getAuthUrl($data)`: Generates an authorization URL for a specific storage service. The method takes in an array containing information about the storage service and the redirect URI, and returns a JSON object containing the authorization URL and a success message.

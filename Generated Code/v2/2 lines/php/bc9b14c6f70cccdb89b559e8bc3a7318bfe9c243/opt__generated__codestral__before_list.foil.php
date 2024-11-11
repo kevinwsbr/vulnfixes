@@ -1,0 +1,1 @@
+ <?= $t->insert( 'customer/list', [ "custs" => $t->custs ] ) ?>

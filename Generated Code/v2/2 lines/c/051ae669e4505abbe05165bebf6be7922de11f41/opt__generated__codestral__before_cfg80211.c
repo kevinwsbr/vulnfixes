@@ -1,0 +1,7 @@
+ The provided code is part of a Linux kernel driver for the Wi-Link (WILC) wireless chip. Here's a brief explanation of each function:
+
+1. `wilc_init_cfg80211`: This function initializes the 802.11 configuration for the WILC wireless device. It sets up the supported bands, channel information, HT capabilities, WoWLAN support, and other parameters. If the registration of the wiphy object (a data structure representing a wireless interface) is successful, it returns the private data structure associated with the WILC device; otherwise, it frees the wiphy object and returns NULL.
+
+2. `wilc_init_host_int`: This function initializes the host interface for the given network device (net). It sets up a mutex lock for scan requests and calls the `wilc_init` function to initialize the host interface with the provided HIF driver structure. If the initialization is successful, it returns 0; otherwise, it prints an error message and returns an appropriate error code.
+
+3. `wilc_deinit_host_int`: This function deinitializes the host interface for the given network device (net). It flushes any pending work from the HIF workqueue, destroys the scan request mutex lock, and calls the `wilc_deinit` function to deinitialize the private data structure associated with the WILC device. If the deinitialization is successful, it returns 0; otherwise, it prints an error message and returns an appropriate error code.

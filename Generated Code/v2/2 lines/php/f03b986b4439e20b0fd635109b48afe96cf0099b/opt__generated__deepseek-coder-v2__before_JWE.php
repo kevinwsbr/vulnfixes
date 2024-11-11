@@ -1,0 +1,19 @@
+ The code snippet you've provided is part of a PHP class that implements cryptographic operations for handling encrypted messages, typically in the context of JSON Web Encryption (JWE). This class appears to be designed to handle different encryption algorithms and derive keys based on specified configurations. Here's a breakdown of what each method does and how they contribute to the overall functionality:
+
+1. **`generateContentEncryptionKey()`**: This private method is responsible for generating a content encryption key, which is used in certain encryption algorithms (notably CBC-based ones) to ensure secure data transmission. If no specific configuration is provided for this key generation step, it uses default values or throws an exception if the algorithm requires one but none is given.
+
+2. **`deriveEncryptionAndMacKeys()`**: This method derives both the encryption and MAC (Message Authentication Code) keys from the content encryption key based on the specified algorithm in the header of the JWE object. It handles different algorithms like AES in GCM mode or CBC with HMAC-SHA modes. The derived keys are stored for later use in encrypting/decrypting data and calculating authentication tags.
+
+3. **`deriveEncryptionAndMacKeysCBC()`**: This private method is specific to CBC encryption modes, where it splits the content encryption key into two parts: one for the actual encryption (used by decryption) and another for generating an HMAC-based message authentication code that ensures data integrity during transmission. The size of this split depends on whether it's a 128-bit or 256-bit mode, which is determined from the `$sha_size` parameter.
+
+4. **`encryptCipherText()`**: This method encrypts the payload using the derived encryption key and IV (Initialization Vector), which are set up based on the algorithm's requirements. If encryption fails for any reason, it throws an exception to signal that decryption cannot be performed correctly.
+
+5. **`decryptCipherText()`**: The opposite of `encryptCipherText()`, this method decrypts cipher text back into plaintext using the same key and IV that were used during encryption. It also has error handling mechanisms for cases where the data might not have been encrypted correctly or could be corrupted in transit.
+
+6. **`generateAuthenticationTag()`**: This method calculates an authentication tag, which is a critical component of secure message transmission as it verifies both the integrity and authenticity of the data. The specific implementation varies based on whether the algorithm uses GCM (AES) or CBC with HMAC-SHA2. It throws exceptions for unsupported algorithms because this operation might not be applicable to certain types of encryption.
+
+7. **`calculateAuthenticationTag()`**: This method computes the authentication tag by securely combining header information, initialization vector, cipher text, and other relevant data using a cryptographic hash function (like SHA) based on the algorithm's configuration. It ensures that only parties with access to the correct keys can generate valid tags.
+
+8. **`checkAuthenticationTag()`**: This method compares the authentication tag stored in the object with the one calculated from the current state of the encrypted data and header information. If they match, it confirms that both the integrity and authenticity of the message are intact; otherwise, it raises an error indicating a tampered or invalid message.
+
+Overall, this class is designed to abstract away complex cryptographic operations into manageable methods, providing a robust framework for handling secure communications in applications where data protection across networks is crucial.

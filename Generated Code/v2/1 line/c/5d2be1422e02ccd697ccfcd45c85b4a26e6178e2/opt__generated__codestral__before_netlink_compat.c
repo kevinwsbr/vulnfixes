@@ -1,0 +1,6 @@
+ This code provides a compatibility layer for TIPC (Transparent Inter-Process Communication) to support legacy applications that use the Netlink socket interface. The main functionality is implemented in two functions: `tipc_nl_compat_handle` and `tipc_nl_compat_recv`.
+
+   - `tipc_nl_compat_handle`: This function processes the TIPC command received from a legacy application via the Netlink socket interface. It checks if the command is supported, performs any necessary validation or processing on the input data, and calls the appropriate handler function for the command. If the command is not supported, it returns an error code.
+   - `tipc_nl_compat_recv`: This function receives a Netlink message from a legacy application and processes it using the TIPC compatibility layer. It checks if the user has sufficient capabilities to perform the requested operation, validates the input data, and calls `tipc_nl_compat_handle` to handle the command. If there is an error during processing, it sends an appropriate error message back to the application via Netlink.
+
+   The compatibility layer is registered as a Genetlink family with its own set of commands (currently only one command) using `genl_register_family_with_ops`. This allows legacy applications that use the Netlink socket interface to communicate with TIPC by sending messages to this Genetlink family.

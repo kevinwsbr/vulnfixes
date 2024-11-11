@@ -1,0 +1,2 @@
+id,name,description,extended_description,url,is_category
+CWE-532,Insertion of Sensitive Information into Log File,Information written to log files can be of a sensitive nature and give valuable guidance to an attacker or expose sensitive user information.,,https://cwe.mitre.org/data/definitions/532.html,False

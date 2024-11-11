@@ -1,0 +1,7 @@
+ This Java code appears to be part of a larger application that manages the display and interaction with digital documents, specifically within a web-based interface. The class in question seems to handle various aspects related to view management, including determining which image(s) to show based on single or double page mode, checking whether user comments are allowed for the current record, and checking if the current page requires a WebSocket connection.
+
+The `getImageToShow` method is used to determine the appropriate image(s) to display based on certain conditions. If in ForMode (which is not defined in this snippet) and the current page is not in double image mode, it checks for the presence of left and right pages and constructs an appropriate string to represent which images should be displayed. If in doublePageMode, it simply returns a string representing both pages. Otherwise, it defaults to returning the order of the current page as a string.
+
+The `isAllowUserComments` method checks whether user comments are allowed for the current record based on various criteria, such as global commenting permissions and specific Solr query conditions. If these conditions are met, it allows user comments; otherwise, it disallows them.
+
+Finally, the `isRequiresWebSocket` method is used to check if the current page requires a WebSocket connection. This appears to be based on whether a specific metadata field is present in the document being displayed. If the field is present, it returns true; otherwise, it returns false.

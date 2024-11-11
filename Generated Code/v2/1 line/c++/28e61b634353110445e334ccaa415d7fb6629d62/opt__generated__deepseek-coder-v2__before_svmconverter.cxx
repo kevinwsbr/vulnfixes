@@ -1,0 +1,2 @@
+   16( GDI_TEXTLINECOLOR_COMMENT );
+   

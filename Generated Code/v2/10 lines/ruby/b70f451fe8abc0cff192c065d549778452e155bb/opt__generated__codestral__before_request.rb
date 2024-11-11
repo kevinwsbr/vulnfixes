@@ -1,0 +1,7 @@
+ The given code is a method in Ruby which generates HTTP response headers based on certain conditions and parameters. It's part of the Puma web server library, a simple, fast, concurrent HTTP 1.1 server for Ruby/Rack applications. Here are some observations:
+
+- This method takes several parameters such as `env` (environment), `status` (HTTP status code), `headers` (response headers), `res_info` (response information), `lines` (an array to hold the response lines), `requests` (number of inline requests handled), and `client` (Puma client).
+- The method checks the HTTP version, whether it's 1.0 or 1.1, and sets the appropriate response line and some other attributes in `res_info`.
+- It then iterates over the headers, adding them to the response lines while checking for illegal keys and values. Certain headers have special meaning such as `Content-Length`, `Transfer-Encoding` and `Hijack`, which are handled accordingly by modifying `res_info`.
+- The method also handles connection management by setting the `Connection` header based on whether the connection will be kept alive or not, depending on certain conditions such as server capacity.
+- Finally, it appends the headers to the response lines and returns the result.

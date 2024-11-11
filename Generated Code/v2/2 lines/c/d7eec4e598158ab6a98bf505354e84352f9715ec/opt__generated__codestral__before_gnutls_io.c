@@ -1,0 +1,5 @@
+ This code is part of an Apache module (mod_gnutls) that provides secure communication using the GnuTLS library. The `mgs_transport_read()` and `mgs_transport_write()` functions are callbacks used by GnuTLS to read from and write to a network connection, respectively.
+
+In the `mgs_transport_read()` function, data is read from an input brigade (a data structure used for buffering) into a buffer provided by the caller. If there's no more data to be read or if an unexpected error occurs, GnuTLS is notified using `gnutls_transport_set_errno()`.
+
+The `mgs_transport_write()` function writes data from a buffer to an output brigade. If an error occurs during the write operation, it's again reported to GnuTLS through `gnutls_transport_set_errno()`. Both functions handle errors such as `EAGAIN` and `EINTR` by returning -1 and setting the appropriate errno value, while other unexpected errors are treated as a generic I/O error (`EIO`).
