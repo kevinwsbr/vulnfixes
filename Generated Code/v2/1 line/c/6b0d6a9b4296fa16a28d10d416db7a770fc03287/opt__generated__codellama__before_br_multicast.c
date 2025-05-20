@@ -1,5 +1,0 @@
-  This function is responsible for setting the hash table maximum value of a bridge. It takes two parameters, `br` which is a pointer to the bridge and `val` which is the new hash table maximum value.
-  
-The function first checks if the bridge is running and then it checks if the given value is a power of 2. If not, it returns -EINVAL. Then it checks if the current multicast table size is less than the new hash table maximum value. If so, it tries to rehash the table with the new maximum value using `br_mdb_rehash` function.
-  
-After that it sets the `hash_max` field of the bridge to the new value and checks if the table was successfully rehashed. If not, it rolls back the changes by setting the hash maximum value back to the old value and returns -EEXIST error code. Finally, if everything goes well, the function returns 0.

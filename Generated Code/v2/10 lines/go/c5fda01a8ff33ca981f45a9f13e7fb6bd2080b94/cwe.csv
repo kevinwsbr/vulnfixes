@@ -1,2 +1,0 @@
-id,name,description,extended_description,url,is_category
-CWE-347,Improper Verification of Cryptographic Signature,"The product does not verify, or incorrectly verifies, the cryptographic signature for data.",,https://cwe.mitre.org/data/definitions/347.html,False

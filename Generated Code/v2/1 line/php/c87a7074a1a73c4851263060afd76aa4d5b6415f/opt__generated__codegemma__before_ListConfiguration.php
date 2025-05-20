@@ -1,1 +1,0 @@
-$tableAccess = new TableAccess('users');

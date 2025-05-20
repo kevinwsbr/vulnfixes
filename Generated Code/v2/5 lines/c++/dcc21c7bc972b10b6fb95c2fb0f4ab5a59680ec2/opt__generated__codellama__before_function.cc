@@ -1,9 +1,0 @@
-  This is a TensorFlow library file that defines the `tensorflow::FunctionDefHelper` class and its associated utilities for defining function definitions. The class provides methods for creating, updating, and retrieving function definitions in the form of `tensorflow::FunctionDef` protocol buffers.
-
-The `Define` method is used to create a new function definition by specifying its inputs, outputs, attributes, and nodes (i.e., operations). It takes the name of the function as an argument and returns a `tensorflow::FunctionDef` protocol buffer representing the defined function. The `Define` method also updates the output mapping from the legacy output names to the new node output names.
-
-The `Define` method is overloaded with different versions of arguments, allowing for different ways of specifying the inputs, outputs, attributes, and nodes of the function definition. For example, the first version takes an array slice of strings as input, which represents the legacy output names, while the second version takes an array slice of `tensorflow::Node` protocol buffers as input, which represent the actual nodes in the function body.
-
-The `GetOpGradientCreator` method is used to retrieve the gradient creator for a given operation. It takes the name of the operation and returns a pointer to its associated gradient creator, or an error if no such creator exists. The `RegisterOp` method is used to register a new gradient creator for an operation.
-
-The `tensorflow::gradient` namespace contains the implementation of the gradient functionality. The `OpGradFactory` class represents a mapping from operation names to their associated gradient creators, and the `GetOpGradientCreator` and `RegisterOp` methods are used to interact with this factory.

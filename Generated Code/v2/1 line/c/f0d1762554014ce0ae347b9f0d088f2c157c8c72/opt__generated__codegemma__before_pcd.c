@@ -1,2 +1,0 @@
-# modprobe pcd
-# cdrom-setup

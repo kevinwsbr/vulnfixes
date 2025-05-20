@@ -1,5 +1,0 @@
- This is a C source code segment that implements the parsing of regular expressions into a syntax tree. The main function `onig_parse_make_tree` takes as input a pattern, its end pointer, a regex_t object, and a ScanEnv object. It returns an integer representing the success or failure of the parsing process.
-
-The code uses several helper functions to tokenize the input pattern, parse sub-expressions, handle alternations, and build the syntax tree. The main function initializes the environment variables in the ScanEnv object and then calls `parse_regexp` to start the parsing process.
-
-In summary, the code defines a set of functions that tokenize and parse a regular expression pattern into a syntax tree using a recursive descent parser. It also handles errors and sets error messages appropriately. The main function is called with the input pattern, end pointer, regex_t object, and ScanEnv object as arguments to perform the parsing and build the syntax tree.

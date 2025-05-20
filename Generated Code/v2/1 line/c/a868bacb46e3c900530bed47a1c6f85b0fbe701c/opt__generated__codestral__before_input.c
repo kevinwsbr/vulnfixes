@@ -1,3 +1,0 @@
- These are functions related to handling input sequences in a terminal emulator. The first function, `input_osc_52`, handles the OSC (Operating System Command) 52 sequence for setting the clipboard. It checks if the sequence is valid and updates the clipboard accordingly. If the sequence is a request for the current clipboard content, it sends it back to the terminal emulator.
-
-   The second function, `input_osc_104`, handles the OSC 104 sequence for unsetting (multiple) palette entries. It checks if the sequence is valid and updates the terminal's color palette accordingly. If the sequence is empty, it resets the entire palette to its default values.

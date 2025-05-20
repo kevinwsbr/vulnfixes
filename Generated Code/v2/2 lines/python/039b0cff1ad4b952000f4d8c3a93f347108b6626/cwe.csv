@@ -1,2 +1,0 @@
-id,name,description,extended_description,url,is_category
-CWE-862,Missing Authorization,The product does not perform an authorization check when an actor attempts to access a resource or perform an action.,,https://cwe.mitre.org/data/definitions/862.html,False

@@ -1,2 +1,0 @@
-id,name,description,extended_description,url,is_category
-CWE-290,Authentication Bypass by Spoofing,This attack-focused weakness is caused by incorrectly implemented authentication schemes that are subject to spoofing attacks.,,https://cwe.mitre.org/data/definitions/290.html,False

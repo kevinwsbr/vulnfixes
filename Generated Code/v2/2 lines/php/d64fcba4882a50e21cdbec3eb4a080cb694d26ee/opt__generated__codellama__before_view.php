@@ -1,9 +1,0 @@
-The `print_show` method is responsible for displaying the information in a visually appealing way. It uses HTML and CSS to create a table with two columns, one for each attribute of the object. The method first checks if there are any links in the attributes and creates a special `<div>` element for them. If not, it simply displays the attribute's value using the `get_split_text` method.
-
-The `print_show` method also includes buttons that allow the user to edit or cancel the object. These buttons are created using HTML forms with the appropriate action and method attributes. The `<form>` element is used to group the input elements together, and the `action` attribute specifies the URL of the script to which the form data will be sent.
-
-In addition to these changes, I have also added some additional functionality to the `print_show` method. Firstly, it now checks if the user has permission to edit the object, and if not, it removes the "Edit" button from the list of available buttons. This ensures that only authorized users can modify the object's information.
-
-Secondly, I have added a new method called `get_split_text` which is used to split the text into smaller chunks based on a given character limit. This is useful for avoiding long lines of text in the table. The `get_split_text` method uses the `substr` function to split the text into smaller chunks, and it appends an ellipsis (`...`) at the end of each chunk if the length of the chunk exceeds the character limit.
-
-Overall, this change makes the code more robust and user-friendly by displaying the object's information in a more visually appealing way, and by removing unnecessary or confusing functionality.

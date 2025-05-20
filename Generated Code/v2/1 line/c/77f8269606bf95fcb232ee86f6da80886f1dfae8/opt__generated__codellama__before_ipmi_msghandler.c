@@ -1,5 +1,0 @@
-  This is a kernel module that provides the functionality of routing incoming and outgoing messages for an IPMI interface. It registers itself as a driver with the Linux kernel using the `driver_register` function, and then sets up a timer to manage message timers using the `timer_setup`, `del_timer_sync`, and `mod_timer` functions from the Linux kernel API. The module also initializes an atomic notifier chain for handling panic events using the `atomic_notifier_chain_register` function.
-
-It is important to note that this code is a part of a larger project, and it is intended to be used in conjunction with other modules that provide specific functionality for IPMI interfaces. The `ipmidriver` variable holds information about the driver being registered, including its name and version.
-
-The module also includes some debugging code to check for leaks of SMI messages and received messages, which can help identify if there are any issues with memory management in the system.

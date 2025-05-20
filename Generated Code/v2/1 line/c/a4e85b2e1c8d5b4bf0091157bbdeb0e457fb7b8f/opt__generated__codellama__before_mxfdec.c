@@ -1,8 +1,0 @@
-
-This is a C function for the MXF demuxer in FFmpeg. It takes several arguments as inputs: `s` is an AVFormatContext struct, which contains information about the input file and its streams; `stream_index` is the index of the stream that we want to seek; `sample_time` is the target sample time for seeking; and `flags` are flags that control the behavior of the seek operation. The function returns 0 on success or an error code otherwise.
-
-The first thing this function does is check whether there are any index tables associated with the input file. If there are no index tables, it assumes that the bit rate of the stream is known and seeks to the corresponding byte position in the file based on that bit rate. If there are index tables present, it searches for the nearest index entry that contains the target sample time using the `ff_index_search_timestamp()` function. It then calls the `mxf_edit_unit_absolute_offset()` function to determine the absolute offset of the target edit unit in the file and seeks to that position using `avio_seek()`.
-
-After seeking, this function updates the current DTS for all streams in the input file using the `ff_update_cur_dts()` function. It then updates the `sample_count` field of each audio stream by calling the `mxf_compute_sample_count()` function and uses that information to determine the current sample count for each stream.
-
-Overall, this function is responsible for performing the actual seeking operation in MXF files based on the given input arguments and updating the state of the demuxer accordingly.

@@ -1,9 +1,0 @@
- This code is a Go language implementation of the elliptic curve cryptography (ECC) for three different curves: P-256, P-384, and P-521. ECC is widely used in modern cryptographic protocols due to its efficiency and security advantages over traditional methods such as RSA.
-
-The `Curve` interface defines the required operations for an elliptic curve, including generating a new key pair, signing and verifying messages, computing a shared secret between two parties, checking if a point is on the curve, checking if a given point is the identity element (the point at infinity), adding or doubling points on the curve, and multiplying a point by a scalar.
-
-The `P256()`, `P384()`, and `P521()` functions return instances of the corresponding elliptic curves. The code initializes these curves with their respective parameters such as prime field modulus (N), base point coordinates (Gx, Gy), cofactor (H), and curve order (n).
-
-The initialization is done using a function called `initAll()`, which sets the values of the curve parameters for each curve. This function uses the `new(big.Int)` constructor to create new big integers from their hexadecimal or decimal string representations. The `SetString()` method sets the value of the big integer from a given base (10 or 16).
-
-The code also includes comments explaining that the cryptographic operations for P-384 and P-521 curves are not implemented using constant-time algorithms, which means they may be vulnerable to timing attacks. However, the P-256 curve uses constant-time algorithms for all its operations to ensure better security against such attacks.

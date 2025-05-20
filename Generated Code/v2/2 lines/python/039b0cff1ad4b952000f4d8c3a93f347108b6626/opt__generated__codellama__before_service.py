@@ -1,9 +1,0 @@
-
-  * `create` and `update` functions are now decorated with `@unit_of_work()` to ensure that they are wrapped in a transaction and can be used to interact with the database safely. This will help improve the reliability and consistency of the data stored in the repository.
-  * The `draft_cls` parameter has been renamed to `draft` in the `_validate_draft` function, as it is now a local variable instead of an attribute of the service class.
-  * The `reindex_latest` method has been modified to work with both published records and drafts, and it will now trigger re-indexing for both the latest version of a record and its draft if it exists. This will improve the performance of the search functionality in the application.
-  * The `_get_record_and_parent_by_id` and `_get_draft_and_parent_by_id` methods have been added to resolve both published records and their drafts by their IDs, based on whether the ID belongs to a parent record or not. This will help improve the performance of related record retrieval in the application.
-  * The `index_related_records` method has been added to index all records that are related to the specified ones, which will help improve the performance of search functionality in the application.
-  * The `cleanup_drafts` method has been modified to work with both published records and drafts, and it will now hard delete soft deleted drafts based on a timedelta that should pass since the last update of the draft. This will help improve the performance and reliability of the data stored in the repository.
-
-These changes should make the code more consistent, robust, and easier to maintain, and they have been added to improve the overall performance and reliability of the application.

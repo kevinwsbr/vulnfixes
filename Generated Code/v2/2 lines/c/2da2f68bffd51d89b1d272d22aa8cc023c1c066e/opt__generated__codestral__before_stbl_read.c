@@ -1,9 +1,0 @@
- This is a C source code file that contains functions for handling ISO Media (ISO/IEC 14496-12) related tasks. The functions are used to manage and manipulate data in the Sample Table Box (stbl) of an ISO Base Media File Format, which is a common format for storing digital media such as audio and video.
-
-   Here's a brief overview of what each function does:
-
-   1. `stbl_GetSampleShadow(GF_ShadowSyncBox *stsh, u32 *sampleNumber, u32 *syncNum)`: This function retrieves the synchronization sample number for a given shadowed sample number from a Shadow Sync Box (stsh). The synchronization sample number is used to determine which samples in an ISO Base Media File Format are synchronized with each other.
-   2. `stbl_GetPaddingBits(GF_PaddingBitsBox *padb, u32 SampleNumber, u8 *PadBits)`: This function retrieves the padding bits for a given sample number from a Padding Bits Box (padb). The padding bits are used to ensure that data in an ISO Base Media File Format is properly aligned.
-   3. `stbl_GetSampleDepType(GF_SampleDependencyTypeBox *sdep, u32 SampleNumber, u32 *isLeading, u32 *dependsOn, u32 *dependedOn, u32 *redundant)`: This function retrieves the sample dependency type for a given sample number from a Sample Dependency Type Box (sdep). The sample dependency type is used to determine how samples in an ISO Base Media File Format depend on each other.
-
-   Overall, these functions provide a way to extract and manipulate data related to the structure and organization of digital media in an ISO Base Media File Format. This can be useful for tasks such as editing, transcoding, and streaming digital media content.

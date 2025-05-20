@@ -1,5 +1,0 @@
-  This is a Laravel controller class that handles HTTP requests and returns responses to the client. The `layout` method in this class is responsible for rendering the layout of a page by loading the appropriate template file, processing it with the Mustache engine, and returning the result as an HTTP response. The method first checks if a custom layout has been specified for the current page, and if so, it loads that layout file instead of the default one.
-
-The `layout` method also checks if the layout has any Mustache placeholders (e.g. `{content}`) that need to be replaced with actual content. If such placeholders are found, they are replaced by the appropriate values from the `$page` array. The method then passes the processed layout through a series of additional processing steps before returning it as an HTTP response.
-
-Notice that this class also makes use of several Laravel classes and services to perform its tasks, including `Mustache`, `Template`, `Parser`, and `Document`. These classes are used to load templates, process Mustache placeholders, and execute JavaScript code in the layout file, respectively.

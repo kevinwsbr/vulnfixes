@@ -1,9 +1,0 @@
- This code defines several `NonMaxSuppression` operations for the CPU device. The most basic operation is `NonMaxSuppressionOp`, which takes in a set of bounding boxes and corresponding scores, as well as some parameters like the score threshold and IOU threshold. It then performs non-maximum suppression on these boxes and scores, outputting a subset of indices that correspond to the selected boxes.
-
-The other operations are variations of `NonMaxSuppressionOp` with different input/output formats or additional functionality. For example, `NonMaxSuppressionV2Op` takes in a set of bounding boxes and corresponding class probabilities for each box, and outputs both the selected indices and their corresponding classes. Similarly, `NonMaxSuppressionV3Op` takes in a set of bounding boxes and corresponding scores for each box, as well as some parameters like the score threshold and IOU threshold. It then performs non-maximum suppression on these boxes and scores, outputting both the selected indices and their corresponding scores.
-
-The `NonMaxSuppressionWithOverlapsOp` operation takes in a set of bounding boxes and corresponding scores, as well as some parameters like the score threshold and IOU threshold. It then performs non-maximum suppression on these boxes and scores, outputting both the selected indices and their corresponding overlaps (i.e., the portion of the box that was covered by the other box).
-
-The `CombinedNonMaxSuppressionOp` operation takes in a set of bounding boxes, class probabilities, and scores for each box, as well as some parameters like the score threshold and IOU threshold. It then performs non-maximum suppression on these boxes, outputting both the selected indices and their corresponding classes and scores.
-
-Overall, these operations are useful for selecting a subset of bounding boxes based on their scores and overlaps with other boxes in an image or video stream.

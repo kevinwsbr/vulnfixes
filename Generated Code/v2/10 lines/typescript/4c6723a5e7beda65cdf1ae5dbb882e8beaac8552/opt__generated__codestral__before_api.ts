@@ -1,8 +1,0 @@
- This is a TypeScript class for handling OpenID token exchanges in the context of a Matrix server federation. The class contains methods for checking IP blacklists, fetching server URLs from well-known resources, and exchanging OpenID tokens for user IDs and widget tokens. The `postExchangeOpenId` method is an asynchronous function that handles the token exchange process, while the `onError` method is used to handle any errors that may occur during this process.
-
-Here's a step-by-step breakdown of what happens in the `postExchangeOpenId` method:
-
-1. The function checks if the `matrixServer` and `openIdToken` properties exist in the request body, and throws an error if they are missing or invalid.
-2. The function then tries to fetch the server URL from a well-known resource using the `resolveMatrixServer` method of the `wellknown` object. If an override URL is specified in the `openIdOverride` option, that URL is used instead. The function also checks if the IP address of the server URL is allowed or disallowed based on the `allowedIpRanges` and `disallowedIpRanges` properties of the class instance.
-3. Once the server URL has been obtained, the function sends a GET request to the `/_matrix/federation/v1/openid/userinfo` endpoint of the server URL with the OpenID token as a query parameter. The response from this request should contain a JSON object with a `sub` property that contains the user ID.
-4. If the response does not contain a valid `sub` property, an error is thrown. Otherwise, a widget token is generated and stored in the database along with the user ID and expiration timestamp. The function then sends a response to the client containing the widget token and user ID.

@@ -1,3 +1,0 @@
-id,name,description,extended_description,url,is_category
-CWE-129,Improper Validation of Array Index,"The product uses untrusted input when calculating or using an array index, but the product does not validate or incorrectly validates the index to ensure the index references a valid position within the array.",,https://cwe.mitre.org/data/definitions/129.html,False
-CWE-119,Improper Restriction of Operations within the Bounds of a Memory Buffer,"The product performs operations on a memory buffer, but it can read from or write to a memory location that is outside of the intended boundary of the buffer.",,https://cwe.mitre.org/data/definitions/119.html,False

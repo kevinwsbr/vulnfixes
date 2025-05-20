@@ -1,7 +1,0 @@
- It seems like you're looking at a portion of the Linux kernel source code that handles multicast traffic in bridge networks. The code snippet includes three functions: `br_multicast_set_router`, `br_multicast_toggle`, and `br_multicast_set_hash_max`.
-
-1. `br_multicast_set_router`: This function is used to set the multicast router value for a bridge port. It checks if the network interface associated with the bridge is running and if the port state is not disabled. Depending on the provided value, it updates the multicast router setting of the port. If an error occurs (like invalid input), it returns an appropriate error code.
-
-2. `br_multicast_toggle`: This function enables or disables multicasting for a bridge network. It checks if the current multicast status is different from the desired status, and then performs the necessary actions to enable or disable multicasting. If there's an issue with rehashing the multicast database, it rolls back the change and returns an error code.
-
-3. `br_multicast_set_hash_max`: This function sets the maximum size of the hash table used for managing multicast groups in a bridge network. It checks if the provided value is a power of 2 and if it's not smaller than the current hash table size. If these conditions are met, it updates the hash max value and rehashes the multicast database if necessary. If an error occurs during rehashing, it rolls back the change and returns an error code.

@@ -1,5 +1,0 @@
- I have provided two classes here: `BackendBaseController` and `BackendBaseWidget`. Both are base classes that provide common functionality for controllers and widgets in a backend application.
-
-1. **BackendBaseController**: This is the base class for all backend controllers. It provides methods for executing actions, handling exceptions, displaying templates, setting up the module, and more. The main purpose of this class is to abstract away common functionality that every controller needs, so subclasses can focus on their specific implementations.
-
-2. **BackendBaseWidget**: This is the base class for widgets in a backend application. It provides methods for displaying templates, getting/setting the column and position of the widget, checking if the user has the required rights to access the widget, and more. Similar to `BackendBaseController`, this class aims to abstract away common functionality that every widget needs, allowing subclasses to focus on their specific implementations.

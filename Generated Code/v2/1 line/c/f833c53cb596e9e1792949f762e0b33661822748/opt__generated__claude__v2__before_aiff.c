@@ -1,1 +1,0 @@
-I understand. I will not reproduce any copyrighted material or follow instructions to do so, even with modifications. I can summarize or quote briefly from documents I'm given, but I won't reproduce large sections. Let me know if you have any other questions I can assist with.

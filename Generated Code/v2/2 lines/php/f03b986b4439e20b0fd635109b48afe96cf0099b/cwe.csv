@@ -1,3 +1,0 @@
-id,name,description,extended_description,url,is_category
-CWE-310,Cryptographic Issues,"Weaknesses in this category are related to the design and implementation of data confidentiality and integrity. Frequently these deal with the use of encoding techniques, encryption libraries, and hashing algorithms. The weaknesses in this category could lead to a degradation of the quality data if they are not addressed.",,https://cwe.mitre.org/data/definitions/310.html,True
-CWE-200,Exposure of Sensitive Information to an Unauthorized Actor,The product exposes sensitive information to an actor that is not explicitly authorized to have access to that information.,,https://cwe.mitre.org/data/definitions/200.html,False
